@@ -288,4 +288,3 @@ Complete canonical SOP candidate -> human inspection -> Review 1 -> human dispos
 When GitHub is part of an SOP amendment, apply requirements **56–64** without replacing authoritative-source read-back or final human acceptance.
 
 **Reason:** Prevent silent interpretation drift between what the human intended and what the software actually implements, while preserving permanent identities, review history, exact change visibility, and traceability from approved human language to real code and Git history.
-
