@@ -1,17 +1,10 @@
-# Global SOP Registry — Active Git Mirror
+# Global SOP Registry
 
-> **Non-authoritative mirror.** The controlling Global SOP is the current
-> `/SOP/GLOBAL_SOP_REGISTRY.md` in ChatGPT Library. This file carries only
-> the currently ACTIVE complete Global SOP versions. Published Git commits
-> preserve future versions from the first baseline forward; older versions
-> and approval history remain preserved in the Library. Every future
-> Library-to-Git change must follow its separately approved controls.
-
-## SOP-G-000-V003 — Mandatory SOP loading and enforcement
+## SOP-G-000-V004 — Mandatory SOP loading and enforcement
 
 **Status:** ACTIVE  
 **Scope:** GLOBAL — all current and future projects.  
-**Supersedes:** SOP-G-000 (original unversioned wording).
+**Supersedes:** SOP-G-000-V003.
 
 1. Before ChatGPT begins substantive work in any project, ChatGPT must obtain and apply the current `ACTIVE` Global SOPs and the current `ACTIVE` SOPs belonging to that project.
 
@@ -35,7 +28,7 @@
 
 11. Adding, modifying, superseding, or retiring this SOP or any other authoritative SOP remains subject to the human-approval and version-control requirements of `SOP-G-003`.
 
-12. The authoritative Global SOP source is `/SOP/GLOBAL_SOP_REGISTRY.md` in the user's persistent Library, unless the human explicitly approves and records another authoritative location. **Each project's permanent bootstrap must identify the one authoritative Project SOP Registry for its project-specific rules. A project with no project-specific SOPs may instead use a recorded, explicit, human-approved declaration that no such rules or registry exist. That declaration is the narrowly defined exception to requirements 1, 2, and 4: the project's bootstrap must identify the declaration and direct loading of the Global Registry, and ChatGPT must verify the declaration. If project-specific SOPs are stored in another source, the bootstrap must designate that source as the Project SOP Registry; the no-project-SOP exception does not apply.** Copies, exports, attachments, and working drafts do not become authoritative merely because they are newer or easier to access.
+12. The authoritative Global SOP source is the Global SOP Registry in the default branch of GitHub repository `kanasu-01/kanasu-sops`, at `global/GLOBAL_SOP_REGISTRY.md`. **Each project's permanent bootstrap must identify the one authoritative Project SOP Registry for its project-specific rules. A project with no project-specific SOPs may instead use a recorded, explicit, human-approved declaration that no such rules or registry exist. That declaration is the narrowly defined exception to requirements 1, 2, and 4: the project's bootstrap must identify the declaration and direct loading of the Global Registry, and ChatGPT must verify the declaration. If project-specific SOPs are stored in another source, the bootstrap must designate that source as the Project SOP Registry; the no-project-SOP exception does not apply.** Copies, exports, attachments, and working drafts do not become authoritative merely because they are newer or easier to access.
 
 13. During normal project work, **only current approved ACTIVE SOP requirements may govern ChatGPT's behavior. Reading or retrieving an authoritative registry that necessarily includes superseded or historical text is permitted when required to verify which rules are ACTIVE, including when a retrieval tool returns the entire registry. Retrieval of historical text does not give it authority; ChatGPT must distinguish retrieval from application and exclude superseded, retired, and draft rules from the applicable instruction set. Once a verified authoritative current-only source or retrieval method exists, ordinary loading should use it without reopening history unless source verification, an audit, investigation, conflict resolution, controlled revision, or an explicit human request requires it.**
 
