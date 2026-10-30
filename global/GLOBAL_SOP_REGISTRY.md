@@ -114,14 +114,14 @@ The closing sections must:
 
 ---
 
-## **SOP-G-003-V010** — Human-language specification, independent review, code synchronization, traceability, and human verification
+## **SOP-G-003-V011** — Human-language specification, independent review, code synchronization, traceability, and human verification
 
 **Status:** ACTIVE  
 **Scope:** GLOBAL — Kanasu Runner, Kanasu Trading System, and all future projects.  
-**Supersedes:** **SOP-G-003-V008**  
-**Immediately preceding human-approved version:** **SOP-G-003-V009** *(human-approved, never published)*  
-**Immediately preceding approved and published version:** **SOP-G-003-V008**  
-**Earlier approved, never-published version retained in history:** **SOP-G-003-V006**
+**Supersedes:** **SOP-G-003-V010**  
+**Immediately preceding human-approved version:** **SOP-G-003-V010**  
+**Immediately preceding approved and published version:** **SOP-G-003-V010**  
+**Earlier approved, never-published versions retained in history:** **SOP-G-003-V009**, **SOP-G-003-V006**
 
 For every project behavior implemented in code, the human-approved natural-language specification and the corresponding implementation code are both authoritative and must remain synchronized.
 
@@ -173,9 +173,9 @@ For every project behavior implemented in code, the human-approved natural-langu
 
 23. In the complete proposed successor and its archived review record, every word, phrase, sentence, or other portion whose wording differs from the immediately preceding approved version must be visually highlighted so that the human can identify the modification without manually comparing the two complete versions. This includes changed version identifiers and other changed metadata. The immediately preceding approved version may have been approved but never published; the published predecessor must also be identified separately when the publication comparison differs.
 
-24. The standard visual highlighting mechanism for changed natural-language specification wording will be bold Markdown unless another mechanism is explicitly approved for a particular format. The exact highlighted successor and its comparison must be preserved in the historical review evidence and in Git when the controlled specification belongs to a Git-versioned project. A current-only published snapshot may omit review-only highlighting only when its exact published formatting has been shown and approved in the publication diff and verified after publication; otherwise the approved marked formatting must remain unchanged. Historical approval copies may not be reformatted retroactively.
+24. The standard downloadable canonical-candidate artifact used for human inspection, independent Review 1, and subsequent bounded implementation reference is the `Canonical Candidate Review File (CCRF)`. Unless the human explicitly approves another format before Review 1, the CCRF must be an HTML file so the required visual comparison renders consistently. For a revision of existing controlled content, the CCRF must contain: (a) a precise predecessor-to-successor comparison in which only actual deleted portions are red with strikethrough, unchanged portions remain in their ordinary/native formatting with no change-specific styling, and only actual added portions are green and bold; (b) the complete proposed successor in which unchanged portions remain ordinary/native and every added or replacement portion is green and bold; and (c) the exact unstyled successor payload intended for publication. A replacement must be represented in the comparison as its corresponding deletion and addition. Existing semantic formatting in unchanged source text, such as an already-bold metadata label or code formatting, may remain, but it must not be treated as change highlighting. For code or other line-oriented content, the CCRF must preserve an exact diff and, where a changed line contains both removed and added portions, must make the precise changed portions visible as required by requirements 30–31. The CCRF must identify its canonical candidate ID. Its finalized whole-file SHA-256 must be supplied externally with the Review 1 handoff, for example in the download filename or accompanying handoff text; the CCRF must not be required to embed its own digest. Once that exact CCRF is selected for Review 1, the bytes matching the externally supplied digest constitute the canonical candidate under requirements 6 and 63. The exact CCRF and its rendered comparison must be preserved in the historical review evidence and in Git when the controlled specification belongs to a Git-versioned project. A current-only published snapshot may omit review-only color, strikethrough, and bold change styling only when its exact published formatting is part of the canonical candidate and is verified after publication; historical review copies may not be reformatted or regenerated retroactively.
 
-25. Bold formatting used for change highlighting is a visual review aid only. It does not shorten, replace, summarize, or alter the authoritative meaning of the specification. The complete wording of the latest validly published `ACTIVE` version remains authoritative. A review copy marked `ACTIVE` does not acquire authority before the exact approved publication and matching authoritative-source read-back described in requirements 8 and 53. Independent document review and final human acceptance remain required completion gates as specified there.
+25. CCRF change styling is a visual review aid only: red strikethrough means proposed deletion, green bold means proposed addition or replacement content, and absence of change-specific styling means unchanged content. These visual markers do not shorten, replace, summarize, or alter the authoritative meaning of the specification or implementation difference. The complete wording of the latest validly published `ACTIVE` version remains authoritative. A review copy marked `ACTIVE` does not acquire authority before the exact approved publication and matching authoritative-source read-back described in requirements 8 and 53. Independent document review and final human acceptance remain required completion gates as specified there.
 
 26. Change highlighting in each proposed and archived specification version must show the changes relative to its immediately preceding approved version. Historical versions retain their own historical highlighting. This allows the evolution of the requirement to be understood version by version. The history record must distinguish approval succession from publication succession, particularly where an approved intermediate version was never activated.
 
@@ -288,3 +288,4 @@ Complete canonical SOP candidate -> human inspection -> Review 1 -> human dispos
 When GitHub is part of an SOP amendment, apply requirements **56–64** without replacing authoritative-source read-back or final human acceptance.
 
 **Reason:** Prevent silent interpretation drift between what the human intended and what the software actually implements, while preserving permanent identities, review history, exact change visibility, and traceability from approved human language to real code and Git history.
+
