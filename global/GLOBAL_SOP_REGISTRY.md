@@ -339,11 +339,11 @@ When GitHub is part of an SOP amendment, apply requirements **56–70** without 
 
 ---
 
-## **SOP-G-004-V001** — Chat Progress Monitor
+## **SOP-G-004-V002** — Chat Progress Monitor
 
 **Status:** ACTIVE  
 **Scope:** GLOBAL — ChatGPT, Codex, ChatGPT Work, and other Kanasu-controlled AI work surfaces where user-visible progress communication is technically supported.  
-**Supersedes:** None — initial version.
+**Supersedes:** SOP-G-004-V001.
 
 ### Purpose
 
@@ -359,6 +359,8 @@ During that period, the user should be able to understand:
 - whether additional steps were discovered during execution.
 
 The Chat Progress Monitor provides this visibility without exposing private chain-of-thought, hidden reasoning, raw tool operations, or unnecessary technical execution details.
+
+The structured progress monitor is the primary content-bearing progress channel while substantive work is in progress. Low-level tool, search, fetch, command, file-operation, or execution summaries must not create a second user-facing progress stream where the product surface or Kanasu integration provides a technically supported way to suppress or collapse them.
 
 ### 1. Progress-monitor sequence
 
@@ -652,29 +654,48 @@ rather than:
 
 `Running Python function XYZ with these internal parameters...`
 
-A platform-provided generic indicator such as `Thinking` may remain visible.
+A platform-provided generic, non-content indicator such as `Thinking`, a spinner, or an indeterminate activity marker may remain visible.
+
+A platform-generated line that names, summarizes, or describes a concrete tool, search, fetch, command, file operation, API operation, or execution step is **content-bearing activity output**, not a generic indicator. Its presentation is governed by sections 14A and 22.
 
 ### 14. Minimal interim narration
 
-During substantive internal work, ordinary progress narration outside the progress monitor should be minimized.
+During substantive internal work, ordinary content-bearing progress narration outside the progress monitor must not be intentionally emitted except for the permitted cases below.
 
-The user should normally see the Planning Table and During Table updates rather than repeated prose such as:
+The user should see the Planning Table and During Table updates as the normal content-bearing progress communication rather than repeated prose or duplicate activity summaries such as:
 
 - “I am now opening GitHub.”
 - “I am running Python.”
 - “I am fetching another file.”
 - “I am executing another tool.”
 - “I am continuing my analysis.”
+- “Fetched project SOP registry.”
+- “Searched governance.”
+- “Ran repository checks.”
 
-Low-level operational narration is unnecessary.
+Low-level operational narration is unnecessary and must not be recreated in prose merely because an underlying tool or product surface exposes similar activity.
 
-Outside the progress tables, interim text should normally be used only when:
+Outside the progress tables, interim text may be used only when:
 
 - the user must provide information before work can continue;
 - a human approval is required;
 - a safety or authority boundary requires the work to stop;
 - an important limitation must immediately be disclosed;
 - another governing instruction requires a specific message.
+
+### 14A. Progress-surface exclusivity
+
+While the Chat Progress Monitor is active, the Planning Table and During Table together are the sole normal **content-bearing progress channel** for assistant-controlled output.
+
+The AI must not intentionally create a second progress stream through separate commentary, tool-operation summaries, search/fetch summaries, command-status narration, file-operation narration, or equivalent low-level activity messages.
+
+Where the product surface, integration, or Kanasu-controlled presentation layer provides a supported control to hide, collapse, suppress, or keep native tool/activity summaries behind a disclosure control, that control must be used so the native activity feed is not simultaneously expanded as a second content-bearing progress stream beneath or beside the During Table.
+
+A native activity feed may remain available behind a user-opened disclosure, diagnostic, or debug surface when the product supports that presentation. It should not be expanded by default while the During Table is serving as the visible progress monitor.
+
+If a product surface automatically renders native content-bearing activity summaries and provides no supported mechanism for the AI or Kanasu integration to suppress or collapse them, their presence is a **surface implementation limitation**. The AI must not claim that the summaries were suppressed, must not duplicate or elaborate them, and must not treat them as a substitute for the Planning/During Table lifecycle.
+
+Generic non-content indicators permitted by section 13 may remain visible and do not constitute a second content-bearing progress channel.
 
 ### 15. User-input or approval blockers
 
@@ -813,15 +834,19 @@ Visual styling must not obscure the text meaning.
 
 The same logical progress model applies to ChatGPT, Codex, and ChatGPT Work.
 
-Different product surfaces may expose progress differently.
+Different product surfaces may expose progress differently, but this does not authorize duplicate content-bearing progress channels.
 
 Where a surface supports incremental visible updates, the tables must be updated during actual execution.
 
 Where a surface does not technically permit an earlier visible table to be edited, rows may be emitted as sequential continuation updates.
 
+Where the product surface or Kanasu-controlled integration exposes a separately configurable native tool/activity feed, that feed must be hidden, collapsed, suppressed, or kept behind a disclosure control while the During Table is the active visible progress channel.
+
+Where a surface cannot suppress an automatically generated native content-bearing activity feed, the AI must treat that as a surface implementation limitation, must not duplicate the feed in assistant-controlled narration, and must continue to use the Planning/During Table lifecycle as the authoritative Kanasu progress communication.
+
 Where a surface cannot display intermediate assistant progress at all, the AI must not fabricate real-time updates after the fact. It should provide the Result Table when the surface next permits visible output and may state that intermediate live rendering was unavailable.
 
-Technical inability to render progress must not be misrepresented as continuous monitoring.
+Technical inability to render, update, suppress, or collapse progress-related surface elements must not be misrepresented as successful continuous monitoring or successful progress-surface exclusivity.
 
 ### 23. Exact-output and higher-priority constraints
 
@@ -890,8 +915,8 @@ are not appropriate merely for progress display.
 
 The governing principle is:
 
-`Plan visible work with all initial steps marked Planned → show the initial plan once → report actual step start and completion → add genuinely discovered sub-steps without rewriting the original denominator → complete the work → present the normal final explanation/result → show one-row-per-step final results → Summary → User Action`
+`Plan visible work with all initial steps marked Planned → show the initial plan once → use one normal content-bearing progress channel → report actual step start and completion → add genuinely discovered sub-steps without rewriting the original denominator → complete the work → present the normal final explanation/result → show one-row-per-step final results → Summary → User Action`
 
-The monitor exists so the user can understand **what is being worked on, what has finished, what remains, and what result each step produced**, without exposing private model reasoning or unnecessary execution mechanics.
+The monitor exists so the user can understand **what is being worked on, what has finished, what remains, and what result each step produced**, without exposing private model reasoning, unnecessary execution mechanics, or a duplicate expanded tool/activity feed.
 
-**Reason:** Long-running AI work can otherwise appear opaque to the user. The Chat Progress Monitor provides truthful, low-noise visibility into work progress while preserving privacy of internal reasoning, minimizing technical clutter, and keeping the final response easy to verify.
+**Reason:** Long-running AI work can otherwise appear opaque or noisy to the user. The Chat Progress Monitor provides truthful, low-noise visibility into work progress while preserving privacy of internal reasoning, minimizing technical clutter, preventing duplicate content-bearing progress streams where the surface permits, and keeping the final response easy to verify.
