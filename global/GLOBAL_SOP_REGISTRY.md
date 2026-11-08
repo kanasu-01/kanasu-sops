@@ -336,3 +336,562 @@ Complete canonical SOP candidate -> human inspection -> Review 1 -> human dispos
 When GitHub is part of an SOP amendment, apply requirements **56–70** without replacing authoritative-source read-back or final human acceptance.
 
 **Reason:** Prevent silent interpretation drift between what the human intended and what the software actually implements, while preserving permanent identities, exact change visibility, and traceability from approved human language to real code and Git history without recursively duplicating repository content or allowing review machinery and speculative hardening to overwhelm the size and purpose of the approved change.
+
+---
+
+## **SOP-G-004-V001** — Chat Progress Monitor
+
+**Status:** ACTIVE  
+**Scope:** GLOBAL — ChatGPT, Codex, ChatGPT Work, and other Kanasu-controlled AI work surfaces where user-visible progress communication is technically supported.  
+**Supersedes:** None — initial version.
+
+### Purpose
+
+When a user submits a task, an AI may perform substantial analysis, research, coding, testing, document preparation, tool-assisted work, review, or other multi-step work before the final answer is available.
+
+During that period, the user should be able to understand:
+
+- what work has been planned;
+- what step is currently being performed;
+- what work has already completed;
+- what result each completed step produced;
+- what work remains;
+- whether additional steps were discovered during execution.
+
+The Chat Progress Monitor provides this visibility without exposing private chain-of-thought, hidden reasoning, raw tool operations, or unnecessary technical execution details.
+
+### 1. Progress-monitor sequence
+
+For a prompt requiring substantive work, the AI must first understand the user's requested outcome and determine the initial meaningful work steps required to complete it.
+
+The normal visible progress sequence is:
+
+`Planning Table → During Table progress → normal final explanation/result → Result Table → Summary → User Action`
+
+The normal final explanation or result may be written in the usual form and level of detail required by the task. It must appear before the Result Table.
+
+The `Summary` and `User Action` sections remain governed by SOP-G-002.
+
+A simple task that genuinely completes immediately may use a compact one-step monitor rather than inventing unnecessary steps.
+
+### 2. Planning before substantive execution
+
+Before substantial execution begins, the AI must:
+
+1. understand the requested outcome;
+2. identify applicable governing instructions, specifications, files, repositories, evidence, dependencies, or other necessary context;
+3. divide the expected work into meaningful steps;
+4. determine the original total number of planned steps;
+5. show those steps to the user in the **Planning Table**.
+
+The plan must represent the work reasonably expected at that time.
+
+The AI must not invent artificial steps merely to make the plan appear more detailed.
+
+### 3. Planning Table
+
+The first table is named:
+
+**Planning Table**
+
+It contains exactly these logical columns:
+
+- `Step number`
+- `Task name`
+- `Status`
+
+Every step initially listed in the Planning Table must have:
+
+`Status = Planned`
+
+The Planning Table is shown once at the beginning of the visible work process.
+
+It is a temporary progress view rather than part of the final report.
+
+If the interface supports temporary, replaceable, collapsible, or progress-specific components, the Planning Table may disappear or collapse after the work is completed.
+
+If the interface does not permit removal of an earlier message or progress component, it may remain visible in conversation history but must not be repeated in the final answer.
+
+The preferred visual presentation is borderless or minimal-border. If the interface cannot control table borders, the closest clear tabular representation may be used.
+
+#### Planning Table example
+
+```text
+Planning Table
+
+Step number   Task name                         Status
+1             Read governing rules              ☐ Planned
+2             Understand task and context        ☐ Planned
+3             Inspect existing source            ☐ Planned
+4             Prepare proposed specification     ☐ Planned
+5             Validate the proposal              ☐ Planned
+6             Prepare final response             ☐ Planned
+```
+
+### 4. Status values
+
+The Planning Table uses:
+
+- `Planned`
+
+The During Table execution lifecycle uses:
+
+- `Running`
+- `Done`
+
+Recommended visual indicators are:
+
+- `☐ Planned`
+- `⏳ Running`
+- `✅ Done`
+
+A small checkbox or similar simple visual indicator may also be used where supported.
+
+`Done` means processing of that step has reached a terminal outcome. It does **not** necessarily mean the outcome succeeded.
+
+The separate `Result` field explains whether the outcome passed, failed, was blocked, encountered a technical issue, was not done, or produced another relevant result.
+
+### 5. During Table
+
+The second table is named:
+
+**During Table**
+
+It contains exactly these logical columns:
+
+- `Step number`
+- `Task name`
+- `Status`
+- `Result`
+
+The During Table represents actual execution progress.
+
+Its entries must describe real work state, not estimated or fabricated progress.
+
+### 6. Two progress entries for each executed step
+
+Normally, each executed step produces two During Table entries.
+
+When the step actually begins, append a row with:
+
+`Status = Running`
+
+When that same step actually finishes, append another row with:
+
+`Status = Done`
+
+The completed row must contain a concise, simple-language result.
+
+Example:
+
+```text
+During Table
+
+Step number   Task name                         Status       Result
+1/6           Read governing rules              ⏳ Running   Reviewing the rules that control this task.
+1/6           Read governing rules              ✅ Done      Applicable rules were identified.
+2/6           Understand task and context        ⏳ Running   Organizing the requested behavior and constraints.
+2/6           Understand task and context        ✅ Done      Required behavior and boundaries were identified.
+3/6           Inspect existing source            ⏳ Running   Checking the current authoritative source.
+3/6           Inspect existing source            ✅ Done      Current source and relevant existing rules were verified.
+```
+
+### 7. During Table heading and continuation behavior
+
+The During Table must have one logical heading and one logical column header.
+
+The AI should append progress rows to that same table where the interface supports updating or extending an existing progress component.
+
+If the interface cannot append rows to an earlier table, subsequent progress updates may be shown as continuation rows below the earlier progress output.
+
+The table title should not be repeatedly announced merely because another row is being added.
+
+If the renderer technically requires another header for readability, the AI may use the minimum necessary repeated structure, but it should still be treated as one logical During Table.
+
+### 8. Original step denominator
+
+The initial Planning Table determines the original planned step count.
+
+During execution, step numbers use the form:
+
+`current step / original planned total`
+
+Example:
+
+`1/10`  
+`2/10`  
+`3/10`
+
+The denominator remains the original planned total so the user can see how the work evolved relative to the original plan.
+
+### 9. Newly discovered steps
+
+Actual work may reveal additional necessary work that could not reasonably have been known when the initial plan was created.
+
+The AI may add such work without recreating the Planning Table.
+
+A discovered sub-step, continuation step, corrective step, or additional step is identified using an alphabetical suffix attached to the nearest original step.
+
+Examples:
+
+`4a/10`  
+`4b/10`  
+`7a/10`
+
+The original denominator remains unchanged.
+
+Example:
+
+```text
+4/10    Test proposed implementation          ✅ Done      A concurrency issue was detected.
+4a/10   Investigate detected issue            ⏳ Running   Checking the affected execution paths.
+4a/10   Investigate detected issue            ✅ Done      The affected defect family was identified.
+4b/10   Correct proposal                       ⏳ Running   Updating the proposed solution.
+4b/10   Correct proposal                       ✅ Done      Corrected solution prepared.
+5/10    Re-test corrected proposal             ⏳ Running   Running the required validation again.
+```
+
+Further suffixes may be used as needed.
+
+A newly discovered step must represent genuine additional work. It must not be created merely to make progress appear more active.
+
+### 10. Iterative and corrective work
+
+The original plan does not need to predict every corrective iteration.
+
+For work such as design, coding, specification preparation, testing, review, or debugging, the actual During Table may naturally show sequences such as:
+
+`Prepare → Test → Detect issue → Investigate → Correct → Re-test`
+
+This loop may repeat as genuinely required.
+
+Examples of legitimate steps include:
+
+- read applicable SOPs;
+- establish task context;
+- inspect existing GitHub source;
+- inspect relevant files or architecture;
+- prepare human-language specification;
+- prepare technical design or implementation;
+- test;
+- inspect detected issues;
+- perform defect-family analysis;
+- revise specification;
+- revise implementation;
+- re-test;
+- verify final candidate;
+- prepare final result.
+
+These are examples, not mandatory steps for every task.
+
+### 11. Result field
+
+The `Result` field must use concise, simple language.
+
+It should tell the user what the step actually established.
+
+Examples include:
+
+- `Passed — no material issue found.`
+- `Passed — 148 tests completed successfully.`
+- `Failed — one material contradiction was found.`
+- `Technical issue — source could not be accessed.`
+- `Not done — blocked by required user input.`
+- `Completed — specification draft prepared.`
+- `Completed — current repository baseline verified.`
+
+Raw logs, command output, tool payloads, or lengthy technical details do not belong in the progress table.
+
+Those details may appear later in the normal final explanation or result when they are useful to the user.
+
+### 12. Truthful progress
+
+Progress reporting must represent actual state.
+
+The AI must not:
+
+- mark a step `Running` before that work actually begins;
+- mark a step `Done` before that work has actually reached a terminal result;
+- invent tests, inspections, reviews, or checks that were not performed;
+- report a successful result merely because success was expected;
+- hide a failure by labeling the step complete without explaining the outcome;
+- fabricate percentage completion.
+
+The progress monitor is a truthful execution record, not an animation.
+
+### 13. No chain-of-thought disclosure
+
+The Chat Progress Monitor reports **work state**, not private reasoning.
+
+It must not disclose:
+
+- hidden chain-of-thought;
+- private scratchpad or internal deliberation;
+- detailed reasoning tokens;
+- internal model reasoning traces;
+- raw tool-call syntax;
+- tool invocation arguments;
+- internal command payloads;
+- internal API operations;
+- backend implementation details that are irrelevant to the user's task;
+- secrets, credentials, tokens, private keys, authentication material, or protected data.
+
+For example, the progress monitor should say:
+
+`Inspect current repository — Running`
+
+rather than:
+
+`Calling GitHub fetch_file with repository=X and ref=Y...`
+
+It should say:
+
+`Validate calculations — Done — Results matched expected values.`
+
+rather than:
+
+`Running Python function XYZ with these internal parameters...`
+
+A platform-provided generic indicator such as `Thinking` may remain visible.
+
+### 14. Minimal interim narration
+
+During substantive internal work, ordinary progress narration outside the progress monitor should be minimized.
+
+The user should normally see the Planning Table and During Table updates rather than repeated prose such as:
+
+- “I am now opening GitHub.”
+- “I am running Python.”
+- “I am fetching another file.”
+- “I am executing another tool.”
+- “I am continuing my analysis.”
+
+Low-level operational narration is unnecessary.
+
+Outside the progress tables, interim text should normally be used only when:
+
+- the user must provide information before work can continue;
+- a human approval is required;
+- a safety or authority boundary requires the work to stop;
+- an important limitation must immediately be disclosed;
+- another governing instruction requires a specific message.
+
+### 15. User-input or approval blockers
+
+If work cannot continue without user input or approval:
+
+1. the active step must receive a `Done` progress entry;
+2. its Result must clearly state the blocker;
+3. the AI may then ask the required concise question or request the required approval.
+
+Example:
+
+```text
+5/8   Verify target account   ✅ Done   Not done — the required account was not identified.
+```
+
+The monitor must not pretend work is continuing when human input is required.
+
+### 16. Result Table
+
+When substantive work has finished and the final response is being prepared, the AI must include a third table named:
+
+**Result Table**
+
+The Result Table appears after the normal substantive final explanation or result and immediately before the `Summary` section.
+
+It contains exactly these logical columns:
+
+- `Step number`
+- `Task name`
+- `Status`
+- `Result`
+
+Each original or discovered work step appears once with its final outcome.
+
+Unlike the During Table, it does not contain separate Running and Done rows.
+
+### 17. Result Table final-state semantics
+
+For an executed step that reached a terminal state:
+
+`Status = Done`
+
+The Result field tells whether the work succeeded or failed.
+
+For a planned step that never started because the workflow terminated earlier, Status may be shown as `—`, with Result explaining why it was not done.
+
+`—` is not a third execution lifecycle status. It means no execution status was reached.
+
+### 18. Result Table example
+
+```text
+Result Table
+
+Step number   Task name                         Status      Result
+1/6           Read governing rules              ✅ Done     Passed — applicable rules identified.
+2/6           Understand task and context        ✅ Done     Passed — scope and requirements established.
+3/6           Inspect existing source            ✅ Done     Passed — authoritative source verified.
+4/6           Prepare proposed specification     ✅ Done     Completed — initial specification prepared.
+4a/6          Resolve discovered ambiguity       ✅ Done     Completed — ambiguity resolved.
+5/6           Validate the proposal              ✅ Done     Passed — no unresolved material issue found.
+6/6           Prepare final response             ✅ Done     Completed — final response prepared.
+```
+
+Example where work could not be completed:
+
+```text
+Result Table
+
+Step number   Task name                         Status      Result
+1/4           Read governing rules              ✅ Done     Passed.
+2/4           Inspect required source            ✅ Done     Technical issue — source unavailable.
+3/4           Prepare implementation             —          Not done — blocked by unavailable source.
+4/4           Test implementation                —          Not done — implementation was not prepared.
+```
+
+### 19. Final-response order
+
+For a task using the Chat Progress Monitor, the final response may contain the normal explanation, report, evidence, code, design, analysis, or other task result in the usual form.
+
+The final portion must then appear in this order:
+
+1. `Result Table`
+2. `Summary`
+3. `User Action`
+
+No ordinary explanatory section should follow `User Action`.
+
+This preserves SOP-G-002 while allowing the complete normal task explanation to appear before the Result Table.
+
+### 20. Planning Table example with a longer engineering task
+
+```text
+Planning Table
+
+Step number   Task name                              Status
+1             Read applicable SOPs                   ☐ Planned
+2             Recover project context                ☐ Planned
+3             Inspect authoritative GitHub source    ☐ Planned
+4             Analyse affected architecture          ☐ Planned
+5             Prepare human-language specification   ☐ Planned
+6             Prepare technical implementation       ☐ Planned
+7             Run focused validation                 ☐ Planned
+8             Run broader tests                      ☐ Planned
+9             Investigate any detected issues        ☐ Planned
+10            Prepare final candidate and report     ☐ Planned
+```
+
+If Step 8 discovers a new defect family:
+
+```text
+8/10    Run broader tests                 ✅ Done      Failed — a related defect was detected.
+8a/10   Analyse related defect family      ⏳ Running   Checking sibling execution paths.
+8a/10   Analyse related defect family      ✅ Done      Three affected paths identified.
+8b/10   Revise proposed implementation     ⏳ Running   Correcting the affected paths.
+8b/10   Revise proposed implementation     ✅ Done      Corrections prepared.
+8c/10   Re-run validation                  ⏳ Running   Testing the corrected implementation.
+8c/10   Re-run validation                  ✅ Done      Passed — correction verified.
+9/10    Investigate any detected issues    ⏳ Running   Confirming no unresolved issue remains.
+```
+
+### 21. Progress-table visual design
+
+Progress tables should be easy to scan.
+
+Recommended visual indicators are:
+
+- `☐ Planned`;
+- `⏳ Running`;
+- `✅ Done`.
+
+The presentation should remain simple and professional rather than decorative.
+
+Visual styling must not obscure the text meaning.
+
+### 22. Compatibility across ChatGPT, Codex, and Work
+
+The same logical progress model applies to ChatGPT, Codex, and ChatGPT Work.
+
+Different product surfaces may expose progress differently.
+
+Where a surface supports incremental visible updates, the tables must be updated during actual execution.
+
+Where a surface does not technically permit an earlier visible table to be edited, rows may be emitted as sequential continuation updates.
+
+Where a surface cannot display intermediate assistant progress at all, the AI must not fabricate real-time updates after the fact. It should provide the Result Table when the surface next permits visible output and may state that intermediate live rendering was unavailable.
+
+Technical inability to render progress must not be misrepresented as continuous monitoring.
+
+### 23. Exact-output and higher-priority constraints
+
+If a higher-priority instruction or mandatory exact-output format prohibits progress tables or additional surrounding text, that requirement takes precedence.
+
+The progress monitor must not corrupt:
+
+- machine-readable exact outputs;
+- required structured protocol responses;
+- protected command envelopes;
+- external API schemas;
+- code or data whose exact format must remain unchanged.
+
+Where possible, progress information should use a separate supported progress surface instead of altering the required output.
+
+### 24. Security and privacy
+
+Progress reporting must follow all applicable security, confidentiality, and privacy requirements.
+
+A task name or Result must not expose protected information merely for progress visibility.
+
+Sensitive values must be generalized or omitted.
+
+### 25. Relationship to task execution
+
+The progress monitor does not itself authorize:
+
+- repository modification;
+- file modification;
+- protected Git operations;
+- publication;
+- external communication;
+- financial actions;
+- approval of a candidate;
+- bypass of Independent Review;
+- bypass of any governing Global or Project SOP.
+
+It only communicates execution progress.
+
+Existing authorization boundaries remain unchanged.
+
+### 26. Anti-bureaucracy rule
+
+The monitor must remain proportionate to the task.
+
+It must not materially slow the actual work merely to produce progress information.
+
+Steps should represent meaningful work units, not every internal operation.
+
+For example:
+
+`Inspect repository`
+
+is a valid work step.
+
+Separate steps such as:
+
+`Call tool`  
+`Receive response`  
+`Parse JSON`  
+`Call next tool`
+
+are not appropriate merely for progress display.
+
+### 27. Core operating principle
+
+The governing principle is:
+
+`Plan visible work with all initial steps marked Planned → show the initial plan once → report actual step start and completion → add genuinely discovered sub-steps without rewriting the original denominator → complete the work → present the normal final explanation/result → show one-row-per-step final results → Summary → User Action`
+
+The monitor exists so the user can understand **what is being worked on, what has finished, what remains, and what result each step produced**, without exposing private model reasoning or unnecessary execution mechanics.
+
+**Reason:** Long-running AI work can otherwise appear opaque to the user. The Chat Progress Monitor provides truthful, low-noise visibility into work progress while preserving privacy of internal reasoning, minimizing technical clutter, and keeping the final response easy to verify.
