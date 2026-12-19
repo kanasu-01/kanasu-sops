@@ -50,6 +50,14 @@ Ensure uninterrupted development between Codex and ChatGPT without introducing u
 
 **3.2** The development agent must prepare a human-language specification based on the user's requirements.
 
+**3.2.1 — Review the current system before drafting.** Before drafting the human-language specification for any milestone, step or sub-step, the development agent must verify the current development branch and review the relevant code and tests, the current product design, related approved specifications, and the status and results of related milestones. Establish what is already implemented and verified, which approved work is still pending, and which existing behaviour the new work must preserve.
+
+**3.2.2 — Connect the milestone to the current system and the approved development plan.** The specification must explain what earlier milestones provide, how the new capability fits into existing workflows, and which shared capabilities and records it will use or extend. Review the approved product design and roadmap to identify what later milestones will need from this work. For Kanasu, use the approved Kanasu Product Design as the basis for that review. State the relevant handoffs and dependencies in plain language.
+
+**3.2.3 — Resolve mismatches before implementation.** If the review reveals a material gap or conflict among the product design, approved specifications, current code, tests or milestone status, the development agent must explain its effect and state how it will be resolved. The specification must make any dependency or delivery boundary clear. Changes to approved functionality require human approval under clause 3.8.
+
+**3.2.4 — Carry those connections through implementation and testing.** Before implementation, recheck any findings affected by changes to the code, design or roadmap. Make implementation decisions that preserve approved behaviour and allow later milestones to extend the same workflows, shared components and records. If a decision would make planned work incompatible or require avoidable rework, address it within the approved scope or explain the constraint before proceeding. Keep future features within their scheduled milestones. Under SOP-G-004, verify the affected workflows, integration points and existing behaviour.
+
 **3.3** The specification must be simple, clear and understandable without requiring technical knowledge.
 
 **3.4** Once approved by the user, the human-language specification shall be published in the `user_spec/` directory of the applicable project's GitHub repository and development branch.
