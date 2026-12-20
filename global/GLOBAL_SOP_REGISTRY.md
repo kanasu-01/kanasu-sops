@@ -110,7 +110,9 @@ Allow Codex or ChatGPT to complete implementation and testing autonomously withi
 
 ### Proposed rules
 
-**5.1** GitHub shall be the authoritative source for project specifications, implementation code, tests and project status.
+**5.1** GitHub shall be the authoritative source for published project specifications, implementation code, tests and project status.
+
+**5.1.1 — Local-first development for Kanasu Trading System.** Develop and test on the local desktop. GitHub holds the published, version-controlled copy. Publish approved updates to GitHub at the main stages of development, following the applicable specification, publication and completion requirements.
 
 **5.2** Before modifying any repository files, the development agent must verify the correct repository, development branch and current repository state.
 
