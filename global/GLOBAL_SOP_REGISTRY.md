@@ -6,7 +6,7 @@
 
 **1.1** The current Global SOP published in the default branch of `kanasu-01/kanasu-sops` is the authoritative Global SOP for all Kanasu projects.
 
-**1.2** Codex and ChatGPT must read and follow the current Global SOP and any applicable project-specific SOP before beginning substantive development work.
+**1.2** Every development agent must read and follow the current Global SOP and any applicable project-specific SOP before beginning substantive development work.
 
 **1.3** The authoritative SOP need not be retrieved repeatedly during the same working session unless it has changed or its current status is uncertain.
 
@@ -16,7 +16,7 @@
 
 ### Purpose
 
-This rule ensures that both Codex and ChatGPT follow the same current instructions without unnecessary retrieval, historical verification or additional documentation.
+This rule ensures that all development agents follow the same current instructions without unnecessary retrieval, historical verification or additional documentation.
 
 ---
 
@@ -24,21 +24,27 @@ This rule ensures that both Codex and ChatGPT follow the same current instructio
 
 ### Proposed rules
 
-**2.1** Codex shall be the primary development agent for all Kanasu projects.
+**2.1** The user shall designate the primary development agent for all Kanasu projects. The user may change this designation at any time without requiring an amendment to the Global SOP.
 
-**2.2** When Codex usage limits are exhausted, regular ChatGPT Chat shall continue the development work.
+**2.2** The user may explicitly authorize alternative development agents, select which authorized agent performs work, switch between them or revoke any authorization at any time without requiring an amendment to the Global SOP. Only an agent designated or authorized by the user may perform development work. All existing governance and approval requirements shall continue to apply.
 
-**2.3** Both development agents shall follow the same authoritative SOPs, approved specifications and human decisions.
+**2.3** All development agents shall follow the same authoritative SOPs, approved architecture, development roadmap, development lifecycle, approved specifications, authorization requirements and human decisions.
 
 **2.4** When switching development agents, the receiving agent must establish the current development status, verify the relevant repository state and continue from the last completed step.
 
-**2.5** Changing the development agent alone shall not require repeating completed work, preparing new specifications, repeating valid tests or obtaining new approvals for unchanged decisions.
+**2.5** Switching between authorized development agents alone shall not require an SOP amendment, repeating completed work, preparing new specifications, repeating valid tests or obtaining new approvals for unchanged decisions.
 
 **2.6** The user remains the final decision-making and approval authority.
 
+**2.7** Published repository documentation remains the authoritative source of truth, as set out in clauses 1.1, 3.6, 5.1 and 6.7. Development continuity shall not depend on any particular AI provider, model, conversation history or proprietary memory system. Conversation history and agent memory may be used as supplementary context only.
+
+**2.8** Agent-specific instruction files, including `AGENTS.md` and `CLAUDE.md`, shall be consistent with this Global SOP and shall not weaken or override it. Where they conflict, the Global SOP applies.
+
+**2.9** User-approved decisions, approvals, current development status, pending approvals, unresolved issues, deferred work and relevant implementation and validation evidence necessary for development continuity shall be maintained in the applicable existing authoritative project documentation. A change of development agent alone shall not require a separate mandatory handover document, duplicated reporting or an additional approval.
+
 ### Purpose
 
-Ensure uninterrupted development between Codex and ChatGPT without introducing unnecessary handover procedures or duplicated work.
+Ensure uninterrupted development across authorized development agents without introducing unnecessary handover procedures, duplicated work or dependence on any one AI provider.
 
 ---
 
@@ -102,7 +108,7 @@ Examples:
 
 ### Purpose
 
-Allow Codex or ChatGPT to complete implementation and testing autonomously within the approved functional scope, without unnecessarily interrupting development for routine technical decisions.
+Allow any authorized development agent to complete implementation and testing autonomously within the approved functional scope, without unnecessarily interrupting development for routine technical decisions.
 
 ---
 
