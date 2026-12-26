@@ -84,6 +84,14 @@ Examples:
 
 **3.9** Previously approved functionality must remain unchanged unless the user explicitly approves a modification.
 
+**3.10 — Maintain one current specification per work item.** Update the existing specification and requirement when work remains within its approved purpose. Add a requirement for genuinely new behaviour within the same scope. Create a new milestone, step or sub-step only for distinct work with its own outcome and owner approval. When consolidating earlier amendments, identify the current specification and preserve the earlier identifiers and published history.
+
+**3.11 — Keep requirement numbers stable.** Edit requirements under their existing numbers. Use unused numbers for new requirements. Retain withdrawn numbers with the word **Removed**. When a requirement moves, leave a reference to its destination. Never renumber or reuse an issued number. Git history preserves earlier wording, and commit messages record why it changed.
+
+**3.12 — State what must work and what is deferred.** Each specification shall have a short **Must work** list and a **Deferred work** section. Keep each deferred item to one line that states the current behaviour or assumption and the intended future improvement. A deferred item becomes a requirement only through an owner-approved specification change.
+
+**3.13 — Mark pending implementation.** Mark each approved requirement that still needs implementation or verification as **Code pending**. Clear the marker after the change is implemented and all applicable tests pass, including any checks the specification requires in the app. Milestone status and completion continue to follow SOP-G-006.
+
 ---
 
 # SOP-G-004 — Implementation and Testing
